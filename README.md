@@ -21,6 +21,9 @@
     <b>Category:</b> <code>OdinSam/ModelLoad</code> ·
     <b>Registry:</b> <code>odinsam-modelload</code>
   </p>
+  <p>
+    <img src="docs/images/node.png" alt="ModelLoad node" width="420">
+  </p>
 </div>
 
 ## Features

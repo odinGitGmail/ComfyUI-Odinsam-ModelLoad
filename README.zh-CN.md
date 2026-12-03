@@ -21,6 +21,9 @@
     <b>分类：</b> <code>OdinSam/ModelLoad</code> ·
     <b>Registry：</b> <code>odinsam-modelload</code>
   </p>
+  <p>
+    <img src="docs/images/node.png" alt="模型加载节点外观" width="420">
+  </p>
 </div>
 
 ## 功能
