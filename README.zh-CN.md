@@ -19,7 +19,7 @@
     <b>节点：</b> <code>ModelLoad</code> /
     模型加载 (OdinSam)<br>
     <b>分类：</b> <code>OdinSam/ModelLoad</code> ·
-    <b>包名：</b> <code>odinsam-modelload</code>
+    <b>Registry：</b> <code>odinsam-modelload</code>
   </p>
 </div>
 
@@ -30,13 +30,12 @@
 | 一个节点 | 代替单独的 UNET 加载器、CLIP 加载器、VAE 加载器 |
 | 官方列表 | 文件名、权重精度、CLIP 类型、VAE 名称都取自这三个官方节点 |
 | 三项都加载 | 每次执行都会加载扩散模型、CLIP 和 VAE |
-| 高级项 | 数据类型和 CLIP 设备保持官方高级控件 |
+| 控件 | UNet名称、数据类型、CLIP名称、类型、设备、vae名称 |
+| 高级项 | 数据类型和设备保持官方高级控件，由 **隐藏高级选项** 控制 |
 | 输出口 | `MODEL` / `CLIP` / `VAE`，显示名为模型、CLIP、VAE |
-| OdinSamKit | 可选，只负责控件中文标签 |
+| OdinSamKit | 可选：控件中文标签 |
 
-## 控件
-
-节点上的顺序：
+### 控件
 
 | 控件 | 官方来源 | 说明 |
 |------|----------|------|
@@ -47,9 +46,7 @@
 | 设备 | `CLIPLoader` | 高级项。`default` 或 `cpu`。选 `cpu` 时 CLIP 在 CPU 上加载 |
 | vae名称 | `VAELoader` | 含官方内置项，例如 taesd 和 `pixel_space` |
 
-没有输入口。数据类型和设备由 ComfyUI 自己的 **隐藏高级选项** 控制。
-
-## 输出口
+没有输入口。
 
 | 口 | 类型 | 接到 |
 |----|------|------|
@@ -59,30 +56,32 @@
 
 ## 与 OdinSamKit
 
-**加载不依赖 KIT。** 未安装时节点仍能跑。控件名保持 `unet_name`、`weight_dtype`、`clip_name`、`type`、`device`、`vae_name`。输出口名称仍是模型、CLIP、VAE。
+**业务逻辑不依赖 KIT。** 未安装时节点仍可运行。控件名保持 `unet_name`、`weight_dtype`、`clip_name`、`type`、`device`、`vae_name`。输出口名称仍是模型、CLIP、VAE。
 
 | 项 | 要求 |
 |----|------|
-| 作用 | 仅中文标签 |
+| **最低 KIT 版本** | **OdinSamKit ≥ 0.2.0** |
 | 探测 | 浏览器控制台：`window.OdinSamKit.version` |
 | 关系 | **弱依赖 / 可选增强** |
 
-嵌入配置只有 `labels`。安装本包不要求修改其他 OdinSam 业务节点。
+不要求跟到每一个 KIT 小版本。嵌入配置只有 `labels`。
 
 ## 安装
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/odinGitGmail/ComfyUI-Odinsam-ModelLoad.git ComfyUI-OdinSam-ModelLoad
-# 可选界面套件
+git clone https://github.com/odinGitGmail/ComfyUI-Odinsam-ModelLoad.git ModelLoad
+# 可选 UI 增强
 git clone <OdinSamKit 地址> OdinSamKit
 ```
 
-重启 ComfyUI。节点菜单：**模型加载 (OdinSam)**（分类 `OdinSam/ModelLoad`）。
+或把 `ModelLoad`（以及可选的 `OdinSamKit`）放到 `custom_nodes` 后重启 ComfyUI。
 
-也可通过 Registry / Manager 安装：**`odinsam-modelload`**。
+也可通过 Registry / Manager 安装： **`odinsam-modelload`**。
 
-## 最小接线
+节点菜单：**模型加载 (OdinSam)**（分类 `OdinSam/ModelLoad`）。
+
+## 最小连线
 
 ```text
 模型加载 (OdinSam)
@@ -91,7 +90,7 @@ git clone <OdinSamKit 地址> OdinSamKit
   VAE  → VAE 解码
 ```
 
-文件选法和三个官方加载器相同。原先 Flux 2 那组图里，就是扩散模型、类型为 `flux2` 的 CLIP，以及对应的 VAE。
+文件选法和三个官方加载器相同。Flux 2 那组就是扩散模型、类型为 `flux2` 的 CLIP，以及对应的 VAE。
 
 ## 许可证
 

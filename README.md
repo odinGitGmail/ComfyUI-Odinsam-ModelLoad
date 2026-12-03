@@ -19,7 +19,7 @@
     <b>Node:</b> <code>ModelLoad</code> /
     模型加载 (OdinSam)<br>
     <b>Category:</b> <code>OdinSam/ModelLoad</code> ·
-    <b>Package:</b> <code>odinsam-modelload</code>
+    <b>Registry:</b> <code>odinsam-modelload</code>
   </p>
 </div>
 
@@ -30,13 +30,12 @@
 | One node | Replaces a separate UNET loader, CLIP loader, and VAE loader |
 | Official lists | File names, weight dtypes, CLIP types, and VAE names come from those loaders |
 | Always loads three | Each run loads the diffusion model, CLIP, and VAE |
-| Advanced widgets | Weight dtype and CLIP device stay official advanced widgets |
+| Widgets | UNet名称, 数据类型, CLIP名称, 类型, 设备, vae名称 |
+| Advanced widgets | 数据类型 and 设备 stay official advanced widgets (**隐藏高级选项**) |
 | Outputs | `MODEL` / `CLIP` / `VAE`, named 模型, CLIP, VAE |
 | OdinSamKit | Optional Chinese widget labels |
 
-## Widgets
-
-Order on the node:
+### Widgets
 
 | Widget | Official source | Notes |
 |--------|-----------------|-------|
@@ -47,9 +46,7 @@ Order on the node:
 | 设备 | `CLIPLoader` | Advanced. `default` or `cpu`. `cpu` loads CLIP on CPU |
 | vae名称 | `VAELoader` | Includes official built-ins such as taesd and `pixel_space` |
 
-There are no input sockets. 数据类型 and 设备 use ComfyUI’s own **隐藏高级选项** toggle.
-
-## Outputs
+There are no input sockets.
 
 | Socket | Type | Connect to |
 |--------|------|------------|
@@ -59,28 +56,30 @@ There are no input sockets. 数据类型 and 设备 use ComfyUI’s own **隐藏
 
 ## OdinSamKit
 
-**Loading does not require KIT.** Without it the node still runs. Widget names stay `unet_name`, `weight_dtype`, `clip_name`, `type`, `device`, `vae_name`. Output names stay 模型, CLIP, VAE.
+**Business logic does not require KIT.** Without it the node still runs. Widget names stay `unet_name`, `weight_dtype`, `clip_name`, `type`, `device`, `vae_name`. Output names stay 模型, CLIP, VAE.
 
 | Item | Requirement |
 |------|-------------|
-| Role | Chinese labels only |
+| **Minimum KIT version** | **OdinSamKit ≥ 0.2.0** |
 | Check | Browser console: `window.OdinSamKit.version` |
 | Relationship | **Weak / optional enhancement** |
 
-Embedded config is `labels` only. Other OdinSam nodes do not need changes for this package.
+Embedded config includes `labels` only. You do not need to bump the minimum for every kit patch.
 
 ## Install
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/odinGitGmail/ComfyUI-Odinsam-ModelLoad.git ComfyUI-OdinSam-ModelLoad
+git clone https://github.com/odinGitGmail/ComfyUI-Odinsam-ModelLoad.git ModelLoad
 # optional UI kit
 git clone <OdinSamKit-repo> OdinSamKit
 ```
 
-Restart ComfyUI. Node: **模型加载 (OdinSam)** under `OdinSam/ModelLoad`.
+Or copy `ModelLoad` (and optional `OdinSamKit`) into `custom_nodes`, then restart ComfyUI.
 
 Or install via Comfy Registry / Manager: **`odinsam-modelload`**.
+
+Node: **模型加载 (OdinSam)** under `OdinSam/ModelLoad`.
 
 ## Minimal wiring
 
@@ -91,7 +90,7 @@ Or install via Comfy Registry / Manager: **`odinsam-modelload`**.
   VAE  → VAE Decode
 ```
 
-Pick the same files you would pick on the three official loaders. For the Flux 2 setup in the original graph, that is the diffusion model, a CLIP whose type is `flux2`, and the matching VAE.
+Pick the same files you would pick on the three official loaders. For a Flux 2 graph, that is the diffusion model, a CLIP whose type is `flux2`, and the matching VAE.
 
 ## License
 
