@@ -1,0 +1,19 @@
+[project]
+name = "odinsam-modelload"
+description = "Load a diffusion model, CLIP, and VAE in one node by calling the official loaders."
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Repository = "https://github.com/odinGitGmail/ComfyUI-Odinsam-ModelLoad"
+"Bug Tracker" = "https://github.com/odinGitGmail/ComfyUI-Odinsam-ModelLoad/issues"
+
+[tool.comfy]
+PublisherId = "odinsam-cn"
+DisplayName = "OdinSam ModelLoad"
+includes = []
